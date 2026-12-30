@@ -14,7 +14,11 @@ def predict(request):
     return render(request, "predict.html")
 
 def result(request):
-    data = pd.read_csv(r"E:\BS-AI 5th Semester\Machine Learning\ML project\data.csv")
+    import os
+    csv_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data.csv")
+    if not os.path.exists(csv_path):
+        return render(request, "predict.html", {"result2": "Prediction model data (data.csv) is not available on the server yet."})
+    data = pd.read_csv(csv_path)
     X = data.drop("price", axis=1)
     Y = data['price']
 
